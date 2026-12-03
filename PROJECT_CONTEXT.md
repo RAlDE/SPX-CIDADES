@@ -1,3 +1,14 @@
+# PROJECT_CONTEXT — SPX-CIDADES
+
+## Estado atual prioritário — v0.1.1 (03/12/2026)
+O usuário testou v0.1.0 e rejeitou a abertura da página AWB: "tá abrindo a pagina que enviei para vc , não quero que abra essa pagina". **Regra de UX obrigatória: clicar no CID em qualquer página do SPX, colar BRs e pesquisar na janela própria sem abrir, trocar, atualizar ou redirecionar a aba de etiquetas.** Não misturar com SPX-DV.
+
+Mudança específica: removidos do panel.js os caminhos de criação/navegação de aba AWB, preenchimento de textarea e leitura de tabela DOM. Mantidos janela, filtros, CEP, exportação, importação de Response e GEO. A nova pesquisa explícita usa chrome.scripting na aba de origem validada como https://spx.shopee.com.br, com fetch same-origin para o POST observado na consulta manual. Corpo shipment_ids e is_combine:1, até 200 por vez. A interface exige confirmação de que a finalidade foi autorizada e a ação é de consulta. **Não há validação independente de efeitos do POST ou aprovação organizacional comprovada**; não declarar somente leitura de servidor como fato. Se o usuário não puder confirmar, não executar o POST. Não lê cookies/tokens diretamente, não adiciona mecanismos de contorno. HTTP não OK, retcode não zero, scope_denied ausente/true, estrutura inesperada ou timeout interrompem o lote; não há retry automático. Cada lote seguinte exige clique. Resultado é filtrado por shipment_id pedido e reduzido a shipment_id/address_name/order_flow; não devolve endereço completo. Nenhuma impressão. Códigos desconhecidos de order_flow não classificam por CEP; podem ser resolvidos por GEO do comprador se acesso autorizado e malha disponível. O limite 200 foi relatado, não testado em produção. Manter pendências e não presumir que todos foram encontrados.
+
+Testes: sintaxe JS, manifesto, verificação de ausência de chamadas de criação/navegação de aba no panel.js; 8 verificações de lookup com fetch simulado (campos minimizados, POST/corpo, HTTP 401/403/429 sem retry, scope_denied, origem incorreta e limite). Não houve execução real do POST no SPX. A geolocalização ainda precisa de malha oficial e validação. v0.1.0 foi preservada no histórico Git. Nenhum outro projeto modificado.
+
+## Histórico v0.1.0 (texto anterior; abertura AWB não é mais comportamento atual)
+
 # PROJECT_CONTEXT — SPX-CIDADES v0.1.0
 
 ## 1. Objetivo e limites

@@ -1,4 +1,4 @@
-// SPX-CIDADES v0.1.0 — dados sintéticos, nenhuma chamada SPX.
+// SPX-CIDADES v0.1.1 — dados sintéticos, nenhuma chamada SPX.
 const assert=require('node:assert/strict');const C=require('../extension/core.js');
 let count=0;function test(name,fn){fn();count++;console.log('OK',name);}
 const a='BR000000000001A',b='BR000000000002B',c='BR000000000003C';

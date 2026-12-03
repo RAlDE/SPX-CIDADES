@@ -1,4 +1,4 @@
-// SPX-CIDADES v0.1.0 — janela independente, sem consulta automática.
+// SPX-CIDADES v0.1.1 — janela independente, sem consulta automática.
 let panelId;
 chrome.action.onClicked.addListener(async tab => {
   if (panelId != null) {

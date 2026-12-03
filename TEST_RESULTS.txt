@@ -13,3 +13,15 @@ OK GEO em buraco, limite e fora da malha fica sem cidade
 OK GeoJSON projetado recusado
 OK exportação preserva todos os BRs, inclusive pendentes
 14 testes aprovados.
+
+
+v0.1.1 — 8 verificações simuladas adicionais, sem SPX real:
+OK filtra BR e campos
+OK POST e payload same-origin
+OK HTTP 401 sem retry
+OK HTTP 403 sem retry
+OK HTTP 429 sem retry
+OK scope denied
+OK origem errada não consulta
+OK limite 200
+Sintaxe JS e manifesto OK; panel.js sem criação/navegação de aba e sem referência AWB UI. Os 14 testes anteriores referem-se a v0.1.0; funções core inalteradas exceto comentário de versão. A consulta real e efeitos do POST não foram validados.

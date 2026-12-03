@@ -1,3 +1,10 @@
+# HANDOFF — SPX-CIDADES 0.1.1 — 03/12/2026
+
+Leia PROJECT_CONTEXT.md (seção atual primeiro), README.md, CHANGELOG.md e código. **Não voltar a abrir a página AWB.** O usuário quer resultados dentro do CID sem mudar a página atual. O commit inicial v0.1.0 abriu AWB de propósito para confirmar manualmente; a v0.1.1 substitui isso por consulta explícita na sessão da aba de origem, sujeita à confirmação de autorização e efeitos. O POST não foi testado independentemente no SPX. Não tentar contornar bloqueios, permissões ou limites. Se a chamada for recusada, investigar apenas a integração autorizada e manter a alternativa de importação de Response. Não introduzir cookie/token manual, impressão ou outra ação de escrita.
+
+Teste: instalar v0.1.1, abrir CID pelo ícone em outra rota SPX (não AWB), consultar quatro BRs conhecidos após confirmar que o uso é autorizado e somente consulta; comparar CEP e cidade, verificar que nenhuma aba foi aberta e que status/pedido/etiqueta não foram alterados. Validar Return (CEP vendedor não usado; GEO comprador com malha oficial ainda não incluída), lote parcial e depois até 200, sessão expirada, sem permissão, HTTP 429. Não afirmar sucesso antes de teste real. Se der erro, enviar somente mensagem e contagem, não cookies/credenciais ou dados pessoais. Não mexer em outros projetos.
+
+## Histórico anterior (v0.1.0)
 # HANDOFF — 03/12/2026 — SPX-CIDADES 0.1.0
 
 Ler PROJECT_CONTEXT.md, README.md, CHANGELOG.md e código antes de alterar. O usuário quer extensão independente para encontrar a cidade original do comprador no reporte EH de volumosos, pois o ZIP Code deixou de vir no arquivo de exportação. A página AWB acessível mostrou BR/CEP/Sentido em lote; response available_list confirmado. Forward por CEP; Return por GEO do comprador. O piloto evita automatizar POST de confirmação desconhecido, lê a tabela visível após o operador confirmar a consulta; nenhum outro projeto alterado. Não publicar dados operacionais reais.

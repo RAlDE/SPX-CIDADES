@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 0.1.1 — 03/12/2026 — piloto sem navegação
+- Atende solicitação de não abrir a página de etiquetas: consulta explícita na aba SPX original, janela CID independente.
+- Remove botões e fluxo de leitura DOM de AWB; mantém lotes de até 200 e avanço explícito, filtros e cópia.
+- POST observado previamente, com confirmação de autorização/efeitos; sem impressão ou retry automático, bloqueios interrompem consulta. Teste real pendente.
+- GEO comprador disponível para resultados pendentes de sentido desconhecido, sem classificar pelo CEP do vendedor. Malha oficial ainda não incluída.
+- 8 verificações simuladas de consulta e sintaxe aprovadas. Nenhum outro projeto alterado.
+
 ## 0.1.0 — 03/12/2026 — piloto, não validado no SPX
 - Manifest V3, ícone CID e janela independente para qualquer página.
 - Entrada em lote até 200 por consulta, preparo da aba AWB visível, confirmação manual, leitura da tabela e paginação manual, filtro por cidade/BR, cópia BR + cidade / TSV.
