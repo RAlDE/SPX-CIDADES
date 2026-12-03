@@ -1,4 +1,4 @@
-# SPX-CIDADES — Loader 1.0.0 / módulo 0.1.5
+# SPX-CIDADES — Loader 1.0.0 / módulo 0.1.6
 
 O CID usa um carregador fixo, catálogo e módulo remotos, como o SPX-DV. Não exige GitHub Desktop, git pull ou ZIP recorrente. Se o Loader 1.0.0 já estiver instalado, basta recarregar a página SPX e clicar no CID para obter a nova versão. Não abre outras abas ou janelas.
 
@@ -16,3 +16,6 @@ O CID usa um carregador fixo, catálogo e módulo remotos, como o SPX-DV. Não e
 
 ## Atualizações
 O loader verifica main e lê catálogo e módulo no mesmo SHA. Se houver painel anterior, copie os resultados antes de F5 e clique CID novamente. Se o acesso falhar, não executa código em cache. Não alterar loader sem necessidade. Leia PROJECT_CONTEXT.md, HANDOFF.md, CHANGELOG.md e TEST_RESULTS.txt. Não publicar dados operacionais reais.
+
+## Cópia para planilha — 0.1.6
+O botão Copiar BR + CEP + cidade copia exatamente três colunas, nessa ordem, separadas por tabulação, sem cabeçalho ou campos de diagnóstico. CEP em oito dígitos na cópia; na tela, permanece formatado com hífen. O botão opcional Copiar BR + cidade também não inclui cabeçalho. Campos ausentes ficam em branco, preservando a linha e a posição das colunas. A cópia mantém todos os BRs únicos pesquisados em ordem de entrada, inclusive pendentes, como nas versões anteriores. A tela preserva Sentido e Fonte/situação à direita, para conferência. Usuário confirmou em conversa que a pesquisa da 0.1.5 funcionou e foi rápida; não informou quantidade ou duração exata. A 0.1.6 só muda apresentação e exportação.

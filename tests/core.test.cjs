@@ -1,4 +1,4 @@
-// SPX-CIDADES v0.1.5 — dados sintéticos, nenhuma chamada SPX.
+// SPX-CIDADES v0.1.6 — dados sintéticos, nenhuma chamada SPX.
 const assert=require('node:assert/strict');const C=require('../extension/core.js');
 let count=0;function test(name,fn){fn();count++;console.log('OK',name);}
 const a='BR000000000001A',b='BR000000000002B',c='BR000000000003C';
@@ -17,5 +17,7 @@ const fake={type:'FeatureCollection',features:[{type:'Feature',properties:{CD_MU
 test('GEO dentro de polígono',()=>assert.equal(C.cityByGeo(1.5,1.5,map).city,'Itajaí'));
 test('GEO em buraco, limite e fora da malha fica sem cidade',()=>{for(const [lat,lng] of [[.75,.75],[0,1],[5,5],[0,0]])assert.equal(C.cityByGeo(lat,lng,map).city,'');});
 test('GeoJSON projetado recusado',()=>assert.throws(()=>C.importMap({...fake,crs:{properties:{name:'EPSG:31982'}}})));
-test('exportação preserva todos os BRs, inclusive pendentes',()=>assert.equal(C.tsv([{br:a,city:'Itajaí'},{br:b,city:''}]).split('\n').length,3));
+test('exportação preserva todos os BRs, inclusive pendentes, sem cabeçalho',()=>assert.equal(C.tsv([{br:a,cep:'88311500',city:'Itajaí'},{br:b,city:''}]),a+'\t88311500\tItajaí\n'+b+'\t\t'));
+test('exportação opcional BR + cidade sem cabeçalho',()=>assert.equal(C.tsv([{br:a,cep:'88311500',city:'Itajaí'},{br:b,city:''}],true),a+'\tItajaí\n'+b+'\t'));
+test('exportação vazia não cria linha',()=>assert.equal(C.tsv([]),''));
 console.log(`${count} testes aprovados.`);

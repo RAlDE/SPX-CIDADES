@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 0.1.6
+- Ordem BR, CEP, cidade na tabela e cópia principal. Exportação sem cabeçalhos nem diagnóstico; preserva pendentes em branco. Opção BR + cidade sem cabeçalho.
+- Fila e loader inalterados. Usuário confirmou funcionamento rápido da 0.1.5; volume/duração não informados.
+
 ## 0.1.5 — 03/12/2026
 - Até 2.000 BRs únicos; lotes de 199 e intervalo de 300 ms após resposta (11 lotes para 2.000).
 - Remove duplicados diretamente no campo ao colar/soltar, terminar edição e pesquisar; mantém itens inválidos para correção e contagem de removidos.

@@ -77,3 +77,16 @@ OK limite no campo sem envio
 OK entrada inválida sem envio
 OK sem navegação externa
 Sintaxe core/panel/módulo OK. Teste de produção ainda pendente.
+
+
+0.1.5 — usuário confirmou que funcionou e foi rápido; sem volume ou tempo medido.
+0.1.6 — 8 verificações locais:
+OK 3 colunas BR CEP cidade sem cabeçalho
+OK opção de 2 colunas sem cabeçalho
+OK lista vazia
+OK ordem visual
+OK pendentes preservados
+OK limites e intervalo preservados
+OK nenhuma mudança na fila
+OK consulta e clique direto preservados
+Sintaxe core/panel/módulo/teste OK. Validação de colagem no navegador pendente.
