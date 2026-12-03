@@ -22,3 +22,10 @@ O repositório privado RAlDE/SPX-CIDADES foi criado pelo usuário após bloqueio
 2. Testar um Return conhecido: confirmar que Sentido é identificado e CEP do vendedor não aparece como cidade do comprador. Importar malha IBGE WGS84, se autorizada, consultar GEO e comparar município real. Se o campo não vier autorizado, manter pendente.
 3. Após aprovação interna da finalidade, verificar limite real (200 informado, não verificado) e paginação. Testar gradualmente. Se houver HTTP 401/403/429, interromper e respeitar a restrição. Confirmar se o POST AWB realmente é consulta e não gera efeitos/etiqueta antes de automatizá-lo. Não disparar chamadas diretas por enquanto.
 4. Relatar resultados agregados e exemplos fictícios no Git; somente publicar a próxima versão após correção pontual e testes. Sempre preservar o que estiver comprovado. Marcar pendências sem chutar cidade.
+
+
+## Atualização pelo Git — procedimento preferido (03/12/2026)
+
+O usuário informou que não quer baixar ZIP a cada versão. A extensão descompactada instalada no Chrome não se atualiza apenas porque houve um commit no GitHub. A versão 0.1.2 foi conferida em main (manifest.json com version=0.1.2); o relato de 0.1.0 na tela indica que é preciso conferir a pasta local carregada e eventuais instâncias antigas.
+
+Procedimento: clonar o repositório privado uma única vez pelo GitHub Desktop ou Git CLI autenticado, carregar a pasta extension desse clone no Chrome, remover/desativar a instalação antiga, e, nas versões seguintes, executar Pull origin (ou git pull --ff-only no clone), recarregar a extensão em chrome://extensions e recarregar a aba SPX. Não solicitar credenciais ao usuário. Não há atualizador automático implementado nesta versão. Preservar o painel interno sem abrir novas páginas/janelas. Não alterar outros projetos.
