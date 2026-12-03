@@ -10,3 +10,10 @@ Consulta de município do comprador para reporte EH/volumosos. **Ao clicar no í
 5. Return: nunca usar CEP do vendedor. GEO comprador somente com autorização e malha IBGE GeoJSON WGS84 importada, não incluída. Sem coordenadas para terceiros. Copie antes de recarregar.
 
 Leia PROJECT_CONTEXT.md, HANDOFF.md, CHANGELOG.md e TEST_RESULTS.txt antes de editar. Teste real de interface e API pendente; nenhum outro projeto alterado.
+
+
+## Atualização pelo Git — procedimento preferido (03/12/2026)
+
+O usuário informou que não quer baixar ZIP a cada versão. A extensão descompactada instalada no Chrome não se atualiza apenas porque houve um commit no GitHub. A versão 0.1.2 foi conferida em main (manifest.json com version=0.1.2); o relato de 0.1.0 na tela indica que é preciso conferir a pasta local carregada e eventuais instâncias antigas.
+
+Procedimento: clonar o repositório privado uma única vez pelo GitHub Desktop ou Git CLI autenticado, carregar a pasta extension desse clone no Chrome, remover/desativar a instalação antiga, e, nas versões seguintes, executar Pull origin (ou git pull --ff-only no clone), recarregar a extensão em chrome://extensions e recarregar a aba SPX. Não solicitar credenciais ao usuário. Não há atualizador automático implementado nesta versão. Preservar o painel interno sem abrir novas páginas/janelas. Não alterar outros projetos.
