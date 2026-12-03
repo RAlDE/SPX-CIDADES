@@ -64,3 +64,10 @@ extension/manifest.json: MV3 versão 0.1.0; permissão scripting limitada à ori
 - Validar CEPs de referência, CEP genérico, inválido, municípios vizinhos, mudança de destino, Return e fluxo desconhecido. Não usar CEP vendedor como comprador; se coordenada comprador estiver indisponível, não inferir pelo vendedor. Validar retorno real e malha oficial; sem confirmação não declarar estável.
 - Testar UI real: campo, tabela, cabeçalhos, paginação, idioma pt-BR, sessão expirada, janela fechada, lote 200 e lista maior. Confirmar que extensão não toca no SPX-DV. Teste local de lógica não prova funcionamento no SPX.
 - Não usar nomes de clientes, endereços completos ou credenciais em diagnóstico, Git ou planilha de resultado. Manter repo privado e revisão de conformidade.
+
+
+## Atualização pelo Git — procedimento preferido (03/12/2026)
+
+O usuário informou que não quer baixar ZIP a cada versão. A extensão descompactada instalada no Chrome não se atualiza apenas porque houve um commit no GitHub. A versão 0.1.2 foi conferida em main (manifest.json com version=0.1.2); o relato de 0.1.0 na tela indica que é preciso conferir a pasta local carregada e eventuais instâncias antigas.
+
+Procedimento: clonar o repositório privado uma única vez pelo GitHub Desktop ou Git CLI autenticado, carregar a pasta extension desse clone no Chrome, remover/desativar a instalação antiga, e, nas versões seguintes, executar Pull origin (ou git pull --ff-only no clone), recarregar a extensão em chrome://extensions e recarregar a aba SPX. Não solicitar credenciais ao usuário. Não há atualizador automático implementado nesta versão. Preservar o painel interno sem abrir novas páginas/janelas. Não alterar outros projetos.
