@@ -1,3 +1,8 @@
+# HANDOFF — módulo 0.1.4
+
+Ler PROJECT_CONTEXT.md primeiro. Atualização remota já funcional segundo relato do usuário, sem ZIP. Fila automática para até 1.500 únicos; 200 por chamada e intervalos, sem retry. Teste no SPX autorizado: primeiro 201 (200+1), depois 1.500 se volume permitido. Comparar consultados/retornados/cidades/ausentes; 199 não significa automaticamente erro da API. Testar Parar pesquisa e recusa. Não alterar loader, outros projetos, fonte CEP/GEO ou permissões. Nenhum BR real no Git público.
+
+## Histórico
 # HANDOFF — Loader 1.0.0 / módulo 0.1.3
 
 O usuário quer atualização exatamente no espírito do SPX-DV, sem baixar versões repetidas. Ler PROJECT_CONTEXT.md (estado atual), README, CHANGELOG, catalog.json, extension/background.js e modules/cidades/module.js. Loader novo exige instalação única e acesso de leitura privado, ativar scripts de usuário. Depois clique CID consulta main e executa na aba SPX. Não abrir nova aba, janela, AWB nem redirecionar. Não tornar repo público sem autorização. Nunca pedir token no chat. Testar: salvar token mínimo no navegador; conferir módulo remoto, abrir painel em duas rotas, minimizar/toggle, publicar versão de teste e validar F5 controlado; validar erro de acesso sem fallback; então teste real de consulta autorizado com quatro BRs. Não alterar outros projetos.

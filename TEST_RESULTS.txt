@@ -31,3 +31,20 @@ v0.1.2: sintaxe JS e manifesto OK. Sem criação/atualização de aba/janela ou 
 
 
 Loader 1.0.0 / módulo 0.1.3: ver teste de loader. Sintaxe, catálogo, revisão fixa, token não injetado e falha de autorização simulados; não houve teste real Chrome/SPX.
+
+
+0.1.4 — fila automática: OK 199
+OK 200
+OK 201
+OK 400
+OK 1500
+OK 199/200 no primeiro lote, continua
+OK HTTP 401
+OK HTTP 403
+OK HTTP 429
+OK escopo recusado
+OK timeout
+OK cancelamento
+OK 1501 rejeitados antes de chamar
+OK duplicados na entrada
+Sintaxe JS e módulo concatenado OK; teste de volume SPX real pendente.

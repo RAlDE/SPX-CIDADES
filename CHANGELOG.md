@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.1.4 — 03/12/2026
+- Pesquisa sequencial automática de até 1.500 BRs únicos, até 200 por lote, intervalo de 1,2 s, sem botão Próximo lote.
+- Contadores explícitos de progresso, duplicados, não retornados e sem cidade; preserva resultados parciais e exportação.
+- Parar pesquisa; interrompe por recusa/erro sem retry. Loader 1.0.0 e CEP/GEO preservados. Teste real de volume pendente.
+
 ## Loader 1.0.0 / módulo 0.1.3 — 03/12/2026
 - Modelo SPX-DV: catálogo e módulo remotos, userScripts, atualização pelo GitHub ao clicar CID.
 - Repo permanece privado; autorização local de leitura mínima, configuração única, revisão consistente por SHA e falha fechada.
