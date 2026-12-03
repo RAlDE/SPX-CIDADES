@@ -1,11 +1,38 @@
 {
   "manifest_version": 3,
-  "name": "SPX-CIDADES — 0.1.2 (teste)",
-  "version": "0.1.2",
-  "description": "Consulta de municípios para reporte EH na aba SPX de origem (piloto).",
-  "permissions": ["scripting"],
-  "host_permissions": ["https://spx.shopee.com.br/*"],
-  "background": {"service_worker": "background.js"},
-  "action": {"default_title": "SPX-CIDADES v0.1.2", "default_icon": {"16":"icon16.png","48":"icon48.png","128":"icon128.png"}},
-  "icons": {"16":"icon16.png","48":"icon48.png","128":"icon128.png"}
+  "name": "SPX-CIDADES Loader",
+  "description": "Carregador modular CID: consulta e atualização pelo GitHub.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "138",
+  "permissions": [
+    "storage",
+    "userScripts"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://spx.shopee.com.br/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "CID — abrir painel / consultar versão",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
 }

@@ -1,19 +1,16 @@
-# SPX-CIDADES v0.1.2 — painel flutuante dentro do SPX
+# SPX-CIDADES — Loader 1.0.0 / módulo 0.1.3
 
-Consulta de município do comprador para reporte EH/volumosos. **Ao clicar no ícone CID, a caixa abre dentro da página SPX atual, em qualquer rota.** Sem aba AWB, janela separada, item adicional na barra de tarefas ou impressão.
+O CID passa a seguir o modelo de atualização do SPX-DV: carregador fixo + catálogo e módulo remotos, com scripts de usuário autorizados. **Não exige GitHub Desktop, git pull ou novo ZIP para mudanças do módulo.** O carregador só precisa ser trocado uma vez na migração de 0.1.x. Mudanças futuras de permissões ou do próprio carregador podem exigir reinstalação.
 
-## Instalar e testar
-1. Baixe o ZIP do repositório, extraia e instale extension/ em chrome://extensions (Modo do desenvolvedor > Carregar sem compactação). Remova a versão anterior ou substitua os arquivos e recarregue. Não mantenha versões duplicadas.
-2. Recarregue uma aba SPX autenticada. Clique no ícone CID. Arraste o cabeçalho; use − para minimizar, × para ocultar e o ícone para reabrir. Os resultados permanecem na memória da página até recarregá-la.
-3. Cole quatro BRs conhecidos, clique Pesquisar cidades. Confirme no próprio painel somente se o uso for autorizado e a operação de consulta tiver sido verificada quanto a efeitos. O POST AWB observado ainda não foi validado independentemente.
-4. Confira CEP e cidade. Próximo lote para avançar (até 200, limite real não comprovado). Recusa/limite interrompe sem retry automático. Classificação CEP preliminar por faixa.
-5. Return: nunca usar CEP do vendedor. GEO comprador somente com autorização e malha IBGE GeoJSON WGS84 importada, não incluída. Sem coordenadas para terceiros. Copie antes de recarregar.
+## Migração única
+1. Baixe o ZIP deste repositório privado uma única vez; extraia e instale a pasta extension/ em chrome://extensions. Remova a versão antiga CID (não remova SPX-DV). Chrome 138+.
+2. Nos detalhes do CID, ative **Permitir scripts de usuário**.
+3. Como o repositório é privado, crie em https://github.com/settings/personal-access-tokens/new uma credencial fine-grained, selecionando somente RAlDE/SPX-CIDADES, **Contents: Read-only**, expiração definida. Não dê escrita nem acesso a outros repositórios.
+4. Clique com botão direito no ícone CID > Opções (ou Detalhes > Opções da extensão). Cole a credencial somente no campo local, clique Validar e salvar. Não envie a credencial em conversa, imagem, Git ou SPX. O Chrome a armazena localmente sem criptografia adicional, restrita a contextos confiáveis. Você pode removê-la/revogá-la quando quiser. Se expirar, reconfigure.
+5. Recarregue a aba SPX e clique no CID. O módulo 0.1.3 abre como painel dentro da página, sem aba/janela externa.
 
-Leia PROJECT_CONTEXT.md, HANDOFF.md, CHANGELOG.md e TEST_RESULTS.txt antes de editar. Teste real de interface e API pendente; nenhum outro projeto alterado.
+## Atualizações seguintes
+A cada clique CID consulta o commit main e lê catálogo e módulo daquele mesmo SHA. Não baixa ZIP nem reinicia a operação SPX. Se houver uma versão nova e um painel anterior ainda estiver aberto, copie resultados, pressione F5 e clique CID novamente. Se o ícone mostrar ERR, passe o mouse e veja Opções. GitHub indisponível ou acesso negado interrompe sem executar código em cache. O usuário deve manter a conta e o repositório protegidos; somente código confiável deve ser publicado.
 
-
-## Atualização pelo Git — procedimento preferido (03/12/2026)
-
-O usuário informou que não quer baixar ZIP a cada versão. A extensão descompactada instalada no Chrome não se atualiza apenas porque houve um commit no GitHub. A versão 0.1.2 foi conferida em main (manifest.json com version=0.1.2); o relato de 0.1.0 na tela indica que é preciso conferir a pasta local carregada e eventuais instâncias antigas.
-
-Procedimento: clonar o repositório privado uma única vez pelo GitHub Desktop ou Git CLI autenticado, carregar a pasta extension desse clone no Chrome, remover/desativar a instalação antiga, e, nas versões seguintes, executar Pull origin (ou git pull --ff-only no clone), recarregar a extensão em chrome://extensions e recarregar a aba SPX. Não solicitar credenciais ao usuário. Não há atualizador automático implementado nesta versão. Preservar o painel interno sem abrir novas páginas/janelas. Não alterar outros projetos.
+## Teste
+A lógica de consulta permanece a do painel 0.1.2: teste de quatro BRs autorizados, até 200 por lote (limite informado), CEP Forward, GEO comprador Return com malha oficial importada. POST AWB ainda não validado independentemente quanto a efeitos; confirmação explícita obrigatória. Nenhuma operação SPX é disparada durante atualização do módulo. Não transmitir dados SPX ao GitHub. Leia PROJECT_CONTEXT.md e HANDOFF.md. Teste real de loader, Chrome e consulta SPX pendente.

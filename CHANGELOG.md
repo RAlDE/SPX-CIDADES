@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## Loader 1.0.0 / módulo 0.1.3 — 03/12/2026
+- Modelo SPX-DV: catálogo e módulo remotos, userScripts, atualização pelo GitHub ao clicar CID.
+- Repo permanece privado; autorização local de leitura mínima, configuração única, revisão consistente por SHA e falha fechada.
+- Painel interno preservado. Versão nova com painel existente solicita F5 sem interromper operações. Sem GitHub Desktop nem ZIP recorrente.
+- Testes simulados de carregador; navegador e SPX reais pendentes.
+
 ## 0.1.2 — 03/12/2026 — painel interno
 - Remove janela separada; injeta painel flutuante Shadow DOM na página SPX clicada, com arraste, minimizar e ocultar/reabrir.
 - Restaura CSS ausente na árvore 0.1.1, embute HTML/CSS, confirmações internas.

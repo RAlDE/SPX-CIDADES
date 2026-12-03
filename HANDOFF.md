@@ -1,3 +1,8 @@
+# HANDOFF — Loader 1.0.0 / módulo 0.1.3
+
+O usuário quer atualização exatamente no espírito do SPX-DV, sem baixar versões repetidas. Ler PROJECT_CONTEXT.md (estado atual), README, CHANGELOG, catalog.json, extension/background.js e modules/cidades/module.js. Loader novo exige instalação única e acesso de leitura privado, ativar scripts de usuário. Depois clique CID consulta main e executa na aba SPX. Não abrir nova aba, janela, AWB nem redirecionar. Não tornar repo público sem autorização. Nunca pedir token no chat. Testar: salvar token mínimo no navegador; conferir módulo remoto, abrir painel em duas rotas, minimizar/toggle, publicar versão de teste e validar F5 controlado; validar erro de acesso sem fallback; então teste real de consulta autorizado com quatro BRs. Não alterar outros projetos.
+
+## Histórico
 # HANDOFF — v0.1.2
 
 Ler PROJECT_CONTEXT.md (estado atual primeiro), README.md e CHANGELOG.md. **Nunca abrir AWB nem janela separada.** Testar clique CID em duas rotas distintas, arrastar, minimizar, ocultar/reabrir mantendo lista. Confirmar que não cria item na barra de tarefas nem interfere na bipagem. Depois, somente com autorização e verificação de efeito exclusivamente consultivo, testar quatro BRs Forward, CEP/cidade, lote maior e Return com malha oficial. Recusa interrompe; não contornar. Não abrir AWB como fallback. Nenhum outro projeto alterado.
