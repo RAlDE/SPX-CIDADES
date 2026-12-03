@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.1.7
+- Preserva CEP retornado válido inclusive Return, sentido desconhecido e fora da base; não atribui cidade do comprador indevidamente.
+- Coluna CEP (SPX), busca por CEP, cópia sem cabeçalho preservada. Nenhuma consulta externa ou mudança na fila.
+- Evidência 0.1.6: 1536 consultados e retornados, 1501 com cidade, 35 sem cidade; 8/8 lotes.
+
 ## 0.1.6
 - Ordem BR, CEP, cidade na tabela e cópia principal. Exportação sem cabeçalhos nem diagnóstico; preserva pendentes em branco. Opção BR + cidade sem cabeçalho.
 - Fila e loader inalterados. Usuário confirmou funcionamento rápido da 0.1.5; volume/duração não informados.

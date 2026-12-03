@@ -1,4 +1,4 @@
-# SPX-CIDADES — Loader 1.0.0 / módulo 0.1.6
+# SPX-CIDADES — Loader 1.0.0 / módulo 0.1.7
 
 O CID usa um carregador fixo, catálogo e módulo remotos, como o SPX-DV. Não exige GitHub Desktop, git pull ou ZIP recorrente. Se o Loader 1.0.0 já estiver instalado, basta recarregar a página SPX e clicar no CID para obter a nova versão. Não abre outras abas ou janelas.
 
@@ -19,3 +19,6 @@ O loader verifica main e lê catálogo e módulo no mesmo SHA. Se houver painel 
 
 ## Cópia para planilha — 0.1.6
 O botão Copiar BR + CEP + cidade copia exatamente três colunas, nessa ordem, separadas por tabulação, sem cabeçalho ou campos de diagnóstico. CEP em oito dígitos na cópia; na tela, permanece formatado com hífen. O botão opcional Copiar BR + cidade também não inclui cabeçalho. Campos ausentes ficam em branco, preservando a linha e a posição das colunas. A cópia mantém todos os BRs únicos pesquisados em ordem de entrada, inclusive pendentes, como nas versões anteriores. A tela preserva Sentido e Fonte/situação à direita, para conferência. Usuário confirmou em conversa que a pesquisa da 0.1.5 funcionou e foi rápida; não informou quantidade ou duração exata. A 0.1.6 só muda apresentação e exportação.
+
+## CEP retornado pelo SPX — 0.1.7
+Todo CEP em formato válido de oito dígitos retornado na consulta aparece na tabela e na cópia, independentemente de sentido ou cidade identificada. A coluna se chama CEP (SPX), pois em Return o CEP pode ser do vendedor. A cidade do comprador não é deduzida pelo CEP do vendedor. A validação é de formato, não confirmação de existência postal. Não há consulta externa. Filtro aceita CEP com ou sem hífen. A ordem BR, CEP, cidade e a cópia sem cabeçalho são mantidas. Evidência de 0.1.6: 1536/1536 retornados, 35 sem cidade. Teste real da correção ainda pendente.

@@ -1,3 +1,8 @@
+# HANDOFF — módulo 0.1.7
+
+Ler PROJECT_CONTEXT.md primeiro. Prioridade CEP retornado pelo SPX para todos os sentidos. CEP (SPX) não significa CEP comprador em Return. Preservar cidade do comprador somente quando legitimamente resolvida; não inferir sentido numérico desconhecido. Testar os casos anteriores de Return, comparar CEP com tela autorizada e copiar três colunas sem cabeçalho. Fila 2000/199/300ms inalterada, sem novas consultas. Usuário demonstrou 1536/1536 retornados na 0.1.6. Não publicar dados reais.
+
+## Histórico
 # HANDOFF — módulo 0.1.6
 
 Ler PROJECT_CONTEXT.md primeiro. Usuário validou velocidade e funcionamento da 0.1.5; preservar. Ajuste pontual da tabela/cópia: BR, CEP, cidade; exportação principal 3 colunas, sem cabeçalho, pendentes com vazios. Opção de 2 colunas também sem cabeçalho; diagnóstico segue na tela. Atualizar pelo GitHub, sem ZIP. Validar copiando e colando em três colunas da planilha. Não modificar consulta nem loader.

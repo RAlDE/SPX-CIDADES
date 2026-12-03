@@ -1,4 +1,4 @@
-/* SPX-CIDADES v0.1.6 — funções puras, sem rede nem armazenamento. */
+/* SPX-CIDADES v0.1.7 — funções puras, sem rede nem armazenamento. */
 (() => {
   'use strict';
   const ranges = [
@@ -29,7 +29,7 @@
   function zip(x){const s=String(x??'').trim();if(!/^\d{5}-?\d{3}$/.test(s))return '';const n=s.replace('-','');return n==='00000000'?'':n;}
   function cityByCep(x){const z=zip(x);if(!z)return '';const found=ranges.filter(r=>z>=r[1]&&z<=r[2]);return found.length===1?found[0][0]:'';}
   function flow(x){const n=norm(x);if(['forward','1'].includes(n))return 'Forward';if(['return','retorno','reverse','reverso'].includes(n))return 'Return';return 'Desconhecido';}
-  function classify(row){const id=br(row.br);const direction=flow(row.flow);const postal=zip(row.cep);const city=direction==='Forward'?cityByCep(postal):'';return {br:id,flow:direction,cep:direction==='Forward'?postal:'',city,source:city?'CEP / faixa local':'',status:city?'A conferir (faixa CEP)':direction==='Return'?'GEO comprador necessário':direction==='Desconhecido'?'Sentido não validado':'CEP ausente/fora da base; GEO necessário'};}
+  function classify(row){const id=br(row.br);const direction=flow(row.flow);const postal=zip(row.cep);const city=direction==='Forward'?cityByCep(postal):'';return {br:id,flow:direction,cep:postal,city,source:city?'CEP / faixa local':'',status:city?'A conferir (faixa CEP)':direction==='Return'?'CEP do retorno; GEO comprador necessário':direction==='Desconhecido'?'Sentido não validado; CEP informado pelo SPX':'CEP ausente/fora da base; GEO necessário'};}
   function parseResponse(raw,expected){const o=typeof raw==='string'?JSON.parse(raw):raw;if(o?.retcode!==0||o?.data?.scope_denied!==false||!Array.isArray(o?.data?.available_list))throw Error('Resposta sem autorização/estrutura confirmada. Não processada.');const wanted=new Set(expected);const out=new Map();for(const item of o.data.available_list){const id=br(item.shipment_id);if(!wanted.has(id))continue;const value=classify({br:id,cep:item.address_name,flow:item.order_flow});if(out.has(id))throw Error('Resposta ambígua: BR repetido.');out.set(id,value);}return [...out.values()];}
   // Fila sequencial: limite por requisição, sem retry ou contorno de recusa.
   async function runBatches(ids,{lookup,shouldStop=()=>false,onStart=()=>{},onBatch=()=>{},wait=async()=>{}}){

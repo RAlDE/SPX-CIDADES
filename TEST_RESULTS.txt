@@ -90,3 +90,17 @@ OK limites e intervalo preservados
 OK nenhuma mudança na fila
 OK consulta e clique direto preservados
 Sintaxe core/panel/módulo/teste OK. Validação de colagem no navegador pendente.
+
+
+0.1.7 — 10 verificações locais aprovadas:
+OK todos os CEPs válidos preservados
+OK sentido desconhecido sem cidade incorreta
+OK Return sem cidade incorreta
+OK CEP fora da base não apagado
+OK cópia 3 colunas sem cabeçalho com CEP de todos
+OK Forward normal preservado
+OK inválidos sem invenção
+OK pesquisa por CEP
+OK fila preservada
+OK endpoint e execução preservados
+Sintaxe OK. Teste real da correção pendente.
