@@ -1,0 +1,48 @@
+# PROJECT_CONTEXT — SPX-CIDADES v0.1.0
+
+## 1. Objetivo e limites
+
+03/12/2026. O reporte de ocorrências EH dos volumosos perdeu a coluna ZIP Code da exportação em lote após mudança do SPX relatada pelo usuário. A extensão deve recuperar a cidade original do comprador por BR, em qualquer página do SPX ao clicar no ícone, permitir colar uma lista, pesquisar, filtrar e copiar BR/cidade para planilha. **Não tem relação com o lançamento de devoluções do SPX-DV.** Não alterar nenhum repositório existente, recebimentos, cancelamentos, etiquetas, pedidos, planilhas ou credenciais. O usuário autorizou iniciar o projeto e testes, com toda a documentação registrada. Após bloqueio inicial do conector (não permite criar repositórios), o usuário criou RAlDE/SPX-CIDADES privado, branch main, acesso de escrita confirmado em 03/12/2026.
+
+## 2. Evidências reais coletadas na conversa
+
+- Página https://spx.shopee.com.br/#/awbPrint/index, intitulada Imprimir etiqueta, acessível pelo perfil do usuário mesmo não estando no menu, segundo ele. Quatro BRs foram consultados na UI e exibiram Zipcode e Sentido. Status observados: OnHold, Delivering e Delivered. Endereços completos mascarados. Não reproduzir identificadores reais nem cookies das capturas.
+- DevTools: search de notificações não é a fonte. O botão Confirmar da consulta fez POST /api/fleet_order/awb/shipping_label/confirm; corpo observado com shipment_ids (array de BRs) e is_combine: 1. HTTP 200 e retcode: 0. O uso para automação e inexistência de efeitos colaterais ainda NÃO foram verificados. O piloto não envia esse POST; prepara o campo e lê a tabela após consulta manual autorizada.
+- Response recebido: data.available_list[], shipment_id e address_name (CEP de oito dígitos), order_flow=1 para os quatro Forward. unavailable_list vazio; total_count=0 apesar de quatro resultados. Nunca contar pelo total_count. scope_denied=false; sensitive_permission restringe dados de endereço. Não tentar obter dados bloqueados nem contornar permissões. Para retorno, usuário confirmou que o CEP exibido é do vendedor. Valor numérico de order_flow Return ainda não foi fornecido; não presumir que seja 2. Sentido da tabela textual Forward/Return é usado; código numérico desconhecido fica pendente.
+- Limite de 200 BRs por consulta informado pelo usuário, mas o teste observado foi de quatro. UI tem paginação de 50 no print. O piloto divide em lotes de até 200; leitura manual de cada página; não tenta burlar limite, e itens ausentes permanecem pendentes.
+- Regra desta extensão: **cidade original do comprador** tanto Forward quanto Return. Diverge intencionalmente da regra SPX-DV de bairro do vendedor no Return. O motivo do usuário é o reporte original de EH/volumosos.
+
+## 3. Fontes de implementação
+
+Leitura de referência no Git RAlDE/spx-dv: PROJECT_CONTEXT.md (blob e7c596d69b60597ce0e2b93e3c5f11fedf85cf85), PROJECT_MASTER_CONTEXT.md (840d8af15c4c7df96af48745b3a6c7237ee7ebd2), HANDOFF_2026-11-11_PENDENCIAS_RETURN_DASHBOARD.md (b979af80075635137dd127c04d7615866b6591d2) e modules/assistente-de-devolucoes/assistente.js (0fb7414c705a1d9977817a7e6317525d437f6ab7), em 03/12. Não copiamos código de captura, escrita ou integração Apps Script do DV. Fonte autorizada anteriormente observada: GET /api/fleet_order/order/detail/trade_info?shipment_id=...; data.buyer_info.buyer_geo_lat e buyer_geo_lng (wrappers previstos); GEO nulo/0,0 inválido. Coordenadas no Return precisam de validação real, e o uso precisa estar autorizado. Se o campo estiver bloqueado, negar/limitar acesso, não tentar outro endpoint para recuperar dados restritos. O piloto só chama trade_info explicitamente no modo GEO, não consulta endereço completo ou endpoint de dados sensíveis.
+
+### CEP — base inicial de oito municípios (não oficial)
+
+Fonte de faixas: https://buscocep.com.br/estado/santa-catarina (consultada em 03/12/2026 na preparação do piloto). Fonte dos códigos IBGE: https://www.ibge.gov.br/explica/codigos-dos-municipios.php. A base é preliminar por faixa e não confirma existência de cada CEP; substituir por base postal oficial/licenciada aprovada antes de produção. Não consulta ViaCEP ou serviços externos automaticamente. Cidades fora das faixas ficam pendentes. Luiz Alves é a grafia oficial do IBGE.
+
+| Município | CEP inicial | CEP final | Código IBGE |
+|---|---|---|---|
+| Itajaí | 88300-001 | 88319-999 | 4208203 |
+| Ilhota | 88320-000 | 88329-999 | 4207106 |
+| Navegantes | 88370-001 | 88379-999 | 4211306 |
+| Balneário Piçarras | 88380-000 | 88384-999 | 4212809 |
+| Penha | 88385-000 | 88389-999 | 4212502 |
+| Barra Velha | 88390-000 | 88394-999 | 4202107 |
+| São João do Itaperiú | 88395-000 | 88399-999 | 4216354 |
+| Luiz Alves | 89128-000 | 89129-999 | 4210001 |
+
+### GEO
+
+Fonte recomendada: Malha Municipal IBGE, https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html. Arquivo não incluído (download indisponível no ambiente de criação). Importação local GeoJSON FeatureCollection EPSG:4326; mapeia código/nome. Algoritmo point-in-polygon trata Polygon/MultiPolygon, buracos, limites ambíguos e múltiplas cidades; não força cidade pela mais próxima. Sem malha válida, coordenadas válidas ou acesso permitido, permanece pendente. Não armazena coordenadas nem transmite a terceiros. Testado com geometria sintética, não malha real.
+
+## 4. Arquitetura
+
+extension/manifest.json: MV3 versão 0.1.0; permissão scripting limitada à origem SPX. background.js: abre janela CID. panel.js: lista, lotes, aba visível AWB, leitura de tabela, filtros, cópia, importação de Response sanitizado e GEO opt-in. core.js: funções puras para entrada, CEP, fluxo, JSON, geometria e TSV. Nenhum acesso persistente aos dados, nenhuma automação POST, impressão ou envio de planilha. A aba consulta é aberta em janela normal, não interfere no recebimento. Não guarda dados ao fechar a janela; copiar antes de fechar. O resultado tem um BR único por consulta; isso não é dedupe de ocorrências históricas do reporte. Se o reporte contém várias ocorrências do mesmo BR, juntar cidade à planilha por BR sem excluir linhas operacionais.
+
+## 5. Riscos / critérios para próxima versão
+
+- A retirada de item da exportação e do menu pode ser intencional. Confirmar autorização interna para finalidade, volume e uso de endpoint. Não assumir que uma página acessível autoriza toda automatização. Não contornar erro de permissão, mascaramento, CAPTCHA ou rate limit.
+- O POST AWB tem semântica confirm ainda desconhecida. Não automatizar antes de verificar efeito, permissão e limite real. Se aprovado, implementar somente em ação explícita de pesquisa, lotes controlados, tratamento de indisponíveis e sem imprimir. Conferir que 200 enviados retornam 200 ou explicar individualmente os faltantes; correlacionar sempre por BR, nunca por posição.
+- Validar CEPs de referência, CEP genérico, inválido, municípios vizinhos, mudança de destino, Return e fluxo desconhecido. Não usar CEP vendedor como comprador; se coordenada comprador estiver indisponível, não inferir pelo vendedor. Validar retorno real e malha oficial; sem confirmação não declarar estável.
+- Testar UI real: campo, tabela, cabeçalhos, paginação, idioma pt-BR, sessão expirada, janela fechada, lote 200 e lista maior. Confirmar que extensão não toca no SPX-DV. Teste local de lógica não prova funcionamento no SPX.
+- Não usar nomes de clientes, endereços completos ou credenciais em diagnóstico, Git ou planilha de resultado. Manter repo privado e revisão de conformidade.

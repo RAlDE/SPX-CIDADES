@@ -1,0 +1,15 @@
+OK entrada preserva ordem e deduplica
+OK 1001 BRs em seis lotes limitados
+OK limite acima de 200 recusado
+OK quatro CEPs da região (não associados a BR real)
+OK todos os limites da base e CEP inválido
+OK Return jamais classifica pelo CEP do vendedor
+OK código numérico Return não comprovado fica pendente
+OK total_count zero não anula resultados
+OK scope_denied e retcode não zero recusados
+OK Resposta repetida não produz duas linhas
+OK GEO dentro de polígono
+OK GEO em buraco, limite e fora da malha fica sem cidade
+OK GeoJSON projetado recusado
+OK exportação preserva todos os BRs, inclusive pendentes
+14 testes aprovados.
