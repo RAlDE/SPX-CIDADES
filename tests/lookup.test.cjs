@@ -1,4 +1,4 @@
-// SPX-CIDADES v0.1.1 — mock do lookup, sem rede.
+// SPX-CIDADES v0.1.2 — mock do lookup, sem rede.
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const src=fs.readFileSync(require('node:path').join(__dirname,'../extension/panel.js'),'utf8');
 assert(!/chrome\.tabs\.(create|update)|chrome\.windows\.(create|update)|awbPrint\/index|\$\('read'\)/.test(src));

@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.1.2 — 03/12/2026 — painel interno
+- Remove janela separada; injeta painel flutuante Shadow DOM na página SPX clicada, com arraste, minimizar e ocultar/reabrir.
+- Restaura CSS ausente na árvore 0.1.1, embute HTML/CSS, confirmações internas.
+- Preserva consulta e GEO; teste real ainda pendente.
+
 ## 0.1.1 — 03/12/2026 — piloto sem navegação
 - Atende solicitação de não abrir a página de etiquetas: consulta explícita na aba SPX original, janela CID independente.
 - Remove botões e fluxo de leitura DOM de AWB; mantém lotes de até 200 e avanço explícito, filtros e cópia.

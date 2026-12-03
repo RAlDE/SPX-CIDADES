@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "SPX-CIDADES — 0.1.1 (teste)",
-  "version": "0.1.1",
+  "name": "SPX-CIDADES — 0.1.2 (teste)",
+  "version": "0.1.2",
   "description": "Consulta de municípios para reporte EH na aba SPX de origem (piloto).",
   "permissions": ["scripting"],
   "host_permissions": ["https://spx.shopee.com.br/*"],
   "background": {"service_worker": "background.js"},
-  "action": {"default_title": "SPX-CIDADES v0.1.1", "default_icon": {"16":"icon16.png","48":"icon48.png","128":"icon128.png"}},
+  "action": {"default_title": "SPX-CIDADES v0.1.2", "default_icon": {"16":"icon16.png","48":"icon48.png","128":"icon128.png"}},
   "icons": {"16":"icon16.png","48":"icon48.png","128":"icon128.png"}
 }

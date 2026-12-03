@@ -25,3 +25,6 @@ OK scope denied
 OK origem errada não consulta
 OK limite 200
 Sintaxe JS e manifesto OK; panel.js sem criação/navegação de aba e sem referência AWB UI. Os 14 testes anteriores referem-se a v0.1.0; funções core inalteradas exceto comentário de versão. A consulta real e efeitos do POST não foram validados.
+
+
+v0.1.2: sintaxe JS e manifesto OK. Sem criação/atualização de aba/janela ou redirecionamento AWB no código. 8 verificações simuladas OK (resposta válida, HTTP 401/403/429, escopo negado, origem errada, limite 200 e injeção na aba clicada). Sem teste real de interface/API SPX.

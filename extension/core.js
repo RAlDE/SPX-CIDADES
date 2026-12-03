@@ -1,4 +1,4 @@
-/* SPX-CIDADES v0.1.1 — funções puras, sem rede nem armazenamento. */
+/* SPX-CIDADES v0.1.2 — funções puras, sem rede nem armazenamento. */
 (() => {
   'use strict';
   const ranges = [

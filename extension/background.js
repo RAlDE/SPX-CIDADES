@@ -1,10 +1,6 @@
-// SPX-CIDADES v0.1.1 — janela independente, sem consulta automática.
-let panelId;
-chrome.action.onClicked.addListener(async tab => {
-  if (panelId != null) {
-    try { await chrome.windows.update(panelId,{focused:true}); return; } catch { panelId=undefined; }
-  }
-  const w = await chrome.windows.create({url:chrome.runtime.getURL('panel.html')+'?source='+encodeURIComponent(tab.id ?? ''),type:'popup',width:930,height:760,focused:true});
-  panelId=w.id;
+// SPX-CIDADES v0.1.2 — injeta na aba atual, sem janela/aba externa.
+chrome.action.onClicked.addListener(async tab=>{
+  if(!Number.isInteger(tab.id)||!tab.url||!/^https:\/\/spx\.shopee\.com\.br(?:\/|$)/.test(tab.url))return;
+  try{await chrome.scripting.executeScript({target:{tabId:tab.id},files:['core.js','panel.js']});}
+  catch(error){console.warn('[CID] Painel não aberto:',String(error?.message||error));}
 });
-chrome.windows.onRemoved.addListener(id=>{if(id===panelId)panelId=undefined;});

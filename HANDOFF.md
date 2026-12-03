@@ -1,3 +1,8 @@
+# HANDOFF — v0.1.2
+
+Ler PROJECT_CONTEXT.md (estado atual primeiro), README.md e CHANGELOG.md. **Nunca abrir AWB nem janela separada.** Testar clique CID em duas rotas distintas, arrastar, minimizar, ocultar/reabrir mantendo lista. Confirmar que não cria item na barra de tarefas nem interfere na bipagem. Depois, somente com autorização e verificação de efeito exclusivamente consultivo, testar quatro BRs Forward, CEP/cidade, lote maior e Return com malha oficial. Recusa interrompe; não contornar. Não abrir AWB como fallback. Nenhum outro projeto alterado.
+
+## Histórico
 # HANDOFF — SPX-CIDADES 0.1.1 — 03/12/2026
 
 Leia PROJECT_CONTEXT.md (seção atual primeiro), README.md, CHANGELOG.md e código. **Não voltar a abrir a página AWB.** O usuário quer resultados dentro do CID sem mudar a página atual. O commit inicial v0.1.0 abriu AWB de propósito para confirmar manualmente; a v0.1.1 substitui isso por consulta explícita na sessão da aba de origem, sujeita à confirmação de autorização e efeitos. O POST não foi testado independentemente no SPX. Não tentar contornar bloqueios, permissões ou limites. Se a chamada for recusada, investigar apenas a integração autorizada e manter a alternativa de importação de Response. Não introduzir cookie/token manual, impressão ou outra ação de escrita.

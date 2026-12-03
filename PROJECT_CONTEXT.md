@@ -1,3 +1,10 @@
+# Estado atual — v0.1.2 (03/12/2026)
+
+**Requisito reiterado pelo usuário: abrir a caixa flutuante dentro de qualquer página do SPX ao clicar no ícone.** A v0.1.0 abria AWB e janela; v0.1.1 removia AWB, mas mantinha chrome.windows.create. Isso era incorreto para o requisito. v0.1.2 usa chrome.action.onClicked e chrome.scripting.executeScript na aba clicada, mundo isolado, core.js e panel.js. Shadow DOM fechado isola estilos, arraste, minimizar, ocultar/reabrir, confirmação interna. Sem nova aba/janela, troca de rota ou redirecionamento. Lista em memória por documento. Recarregar perde resultados; copiar antes. Testar interferência nos atalhos/bipagem, SPA e UI real. CSS ausente na árvore intermediária 0.1.1 restaurado e adaptado. HTML/CSS embutidos em panel.js; arquivos de referência não são páginas abertas.
+
+Consulta preservada da 0.1.1: POST observado, ação explícita e autorização/efeitos a validar; nenhuma verificação de produção independente. Fetch same-origin, sem leitura direta de cookies, até 200 por lote com avanço manual. Recusa interrompe. Campos mínimos, Return não usa CEP vendedor, GEO comprador exige malha oficial ainda não incluída. Não alterar outros projetos. Sintaxe e 8 verificações simuladas aprovadas; não afirmar que funcionou no navegador SPX.
+
+## Histórico anterior (não confundir com o comportamento atual)
 # PROJECT_CONTEXT — SPX-CIDADES
 
 ## Estado atual prioritário — v0.1.1 (03/12/2026)
