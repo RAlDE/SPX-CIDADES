@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 0.1.5 — 03/12/2026
+- Até 2.000 BRs únicos; lotes de 199 e intervalo de 300 ms após resposta (11 lotes para 2.000).
+- Remove duplicados diretamente no campo ao colar/soltar, terminar edição e pesquisar; mantém itens inválidos para correção e contagem de removidos.
+- Pesquisa com um clique, sem diálogos de confirmação de início/substituição. Aviso fixo sobre autorização e substituição; GEO e Limpar mantidos.
+- Menos redesenhos da tabela; sem paralelismo ou retry. Loader 1.0.0, CEP/GEO, endpoint e outros projetos inalterados. Teste real pendente.
+
 ## 0.1.4 — 03/12/2026
 - Pesquisa sequencial automática de até 1.500 BRs únicos, até 200 por lote, intervalo de 1,2 s, sem botão Próximo lote.
 - Contadores explícitos de progresso, duplicados, não retornados e sem cidade; preserva resultados parciais e exportação.

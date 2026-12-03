@@ -48,3 +48,32 @@ OK cancelamento
 OK 1501 rejeitados antes de chamar
 OK duplicados na entrada
 Sintaxe JS e módulo concatenado OK; teste de volume SPX real pendente.
+
+
+0.1.5 — 25 verificações simuladas:
+OK fila 199
+OK fila 200
+OK fila 201
+OK fila 400
+OK fila 1500
+OK fila 1990
+OK fila 2000
+OK 2000: 10 lotes de 199 + 10
+OK 300 ms após cada resposta
+OK 2003 entradas viram 2000 no campo
+OK inválidos preservados
+OK 2001 únicos recusados sem consulta
+OK HTTP 401
+OK HTTP 403
+OK HTTP 429
+OK escopo recusado
+OK timeout
+OK 198 no primeiro lote, segue até 2000
+OK parar fila
+OK campo limpa ao colar
+OK um clique sem confirmação
+OK nova pesquisa direta
+OK limite no campo sem envio
+OK entrada inválida sem envio
+OK sem navegação externa
+Sintaxe core/panel/módulo OK. Teste de produção ainda pendente.

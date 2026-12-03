@@ -1,19 +1,18 @@
-# SPX-CIDADES — Loader 1.0.0 / módulo 0.1.4
+# SPX-CIDADES — Loader 1.0.0 / módulo 0.1.5
 
-O CID passa a seguir o modelo de atualização do SPX-DV: carregador fixo + catálogo e módulo remotos, com scripts de usuário autorizados. **Não exige GitHub Desktop, git pull ou novo ZIP para mudanças do módulo.** O carregador só precisa ser trocado uma vez na migração de 0.1.x. Mudanças futuras de permissões ou do próprio carregador podem exigir reinstalação.
+O CID usa um carregador fixo, catálogo e módulo remotos, como o SPX-DV. Não exige GitHub Desktop, git pull ou ZIP recorrente. Se o Loader 1.0.0 já estiver instalado, basta recarregar a página SPX e clicar no CID para obter a nova versão. Não abre outras abas ou janelas.
 
-## Migração única
-1. Baixe o ZIP deste repositório privado uma única vez; extraia e instale a pasta extension/ em chrome://extensions. Remova a versão antiga CID (não remova SPX-DV). Chrome 138+.
-2. Nos detalhes do CID, ative **Permitir scripts de usuário**.
-3. Se o repositório estiver privado, crie em https://github.com/settings/personal-access-tokens/new uma credencial fine-grained, selecionando somente RAlDE/SPX-CIDADES, **Contents: Read-only**, expiração definida. Não dê escrita nem acesso a outros repositórios.
-4. Se for necessário autenticar, clique com botão direito no ícone CID > Opções (ou Detalhes > Opções da extensão). Cole a credencial somente no campo local, clique Validar e salvar. Não envie a credencial em conversa, imagem, Git ou SPX. O Chrome a armazena localmente sem criptografia adicional, restrita a contextos confiáveis. Você pode removê-la/revogá-la quando quiser. Se expirar, reconfigure.
-5. Recarregue a aba SPX e clique no CID. O módulo 0.1.4 abre como painel dentro da página, sem aba/janela externa.
+## Pesquisa
+- Cole até 2.000 BRs únicos. Duplicados válidos são eliminados no próprio campo ao colar, concluir edição ou pesquisar, preservando a ordem da primeira ocorrência; itens inválidos ficam visíveis para correção. A contagem mostra os BRs únicos e os duplicados removidos.
+- Clique **Pesquisar cidades** uma vez. Sem diálogos de confirmação na pesquisa ou ao substituir resultados anteriores. O aviso permanente informa que uma nova consulta substitui os resultados e que o volume/uso deve ser autorizado pelo SPX.
+- Fila de até 199 BRs por requisição, intervalo de 300 ms **após a resposta** entre lotes, sem paralelismo. 2.000 = 10 × 199 + 10, total de 11 lotes e 10 intervalos de 300 ms. O tempo do SPX é adicional.
+- Contadores separados de consultados, retornados, com cidade, não retornados, sem cidade e lotes concluídos. Ausência de BR individual numa resposta válida não impede os lotes seguintes. Erro, recusa, timeout ou limite do servidor interrompe sem retry automático; Parar pesquisa não inicia outro lote após o atual. Não contornar restrições globais.
+- CEP Forward, GEO comprador Return com malha oficial importada e autorização. A lógica e a confirmação específica de GEO foram preservadas. Não imprime, não navega, não transmite dados SPX ao GitHub. O endpoint POST AWB ainda não foi validado independentemente quanto aos efeitos; utilizar apenas se a operação e o volume forem autorizados e exclusivamente consultivos. Teste real de 2.000 pendente.
 
-## Atualizações seguintes
-A cada clique CID consulta o commit main e lê catálogo e módulo daquele mesmo SHA. Não baixa ZIP nem reinicia a operação SPX. Se houver uma versão nova e um painel anterior ainda estiver aberto, copie resultados, pressione F5 e clique CID novamente. Se o ícone mostrar ERR, passe o mouse e veja Opções. GitHub indisponível ou acesso negado interrompe sem executar código em cache. O usuário deve manter a conta e o repositório protegidos; somente código confiável deve ser publicado.
+## Migração única (somente se o Loader 1.0.0 ainda não estiver instalado)
+1. Instale a pasta extension/ do repositório em chrome://extensions. Remova a instalação CID anterior, não SPX-DV. Chrome 138+.
+2. Ative Permitir scripts de usuário nos detalhes.
+3. O repositório foi tornado público pelo usuário; leitura anônima funciona enquanto público. Se voltar a ser privado, configure credencial fine-grained restrita ao próprio repo, Contents: Read-only, nas opções do CID. Nunca envie credenciais em conversa, imagem, Git ou SPX.
 
-## Teste
-A lógica de consulta permanece a do painel 0.1.2: teste de quatro BRs autorizados, até 200 por lote (limite informado), CEP Forward, GEO comprador Return com malha oficial importada. POST AWB ainda não validado independentemente quanto a efeitos; confirmação explícita obrigatória. Nenhuma operação SPX é disparada durante atualização do módulo. Não transmitir dados SPX ao GitHub. Leia PROJECT_CONTEXT.md e HANDOFF.md. Teste real de loader, Chrome e consulta SPX pendente.
-
-## Pesquisa automática — módulo 0.1.4
-Cole até 1.500 BRs únicos e clique em Pesquisar cidades. Após a confirmação de uso e volume autorizados, a fila envia lotes sequenciais de até 200, com intervalo de 1,2 s entre respostas e próximos lotes. Não exige Próximo lote. 1.500 = 7×200 + 100. Resultados acumulados em ordem de entrada; duplicados de entrada identificados e consultados uma vez. Contadores separados de consultados, retornados, com cidade, não retornados, sem cidade e lotes concluídos. Um BR ausente não impede os demais lotes quando a resposta é válida. Em recusa, erro, timeout ou limite do servidor, interrompe sem retry automático; Parar pesquisa não inicia novo lote após o atual. Exportação preserva linhas pendentes. Não contornar um limite global caso o SPX o imponha. O usuário relatou consulta real de 199 no primeiro lote da 0.1.3; causa exata de 199 não verificada. Teste real de 1.500 ainda pendente. O repositório foi tornado público pelo usuário; acesso anônimo pode ser usado, sem dados operacionais publicados.
+## Atualizações
+O loader verifica main e lê catálogo e módulo no mesmo SHA. Se houver painel anterior, copie os resultados antes de F5 e clique CID novamente. Se o acesso falhar, não executa código em cache. Não alterar loader sem necessidade. Leia PROJECT_CONTEXT.md, HANDOFF.md, CHANGELOG.md e TEST_RESULTS.txt. Não publicar dados operacionais reais.

@@ -1,3 +1,8 @@
+# HANDOFF — módulo 0.1.5
+
+Ler PROJECT_CONTEXT.md (estado atual primeiro). Atualização remota, Loader 1.0.0 inalterado. Pesquisa direta até 2.000 BRs únicos, campo limpa duplicados, lotes 199 e intervalo de 300 ms após resposta, 11 lotes para 2.000. Testar volume gradualmente e somente com autorização: colar lista com duplicados, conferir campo, pesquisar um clique, validar 199/200/2.000, contadores, Parar pesquisa e recusa. Não afirmar velocidade real sem teste. Não contornar restrições. Preservar CEP/GEO, demais extensões e loader. Nenhum dado real no Git público.
+
+## Histórico
 # HANDOFF — módulo 0.1.4
 
 Ler PROJECT_CONTEXT.md primeiro. Atualização remota já funcional segundo relato do usuário, sem ZIP. Fila automática para até 1.500 únicos; 200 por chamada e intervalos, sem retry. Teste no SPX autorizado: primeiro 201 (200+1), depois 1.500 se volume permitido. Comparar consultados/retornados/cidades/ausentes; 199 não significa automaticamente erro da API. Testar Parar pesquisa e recusa. Não alterar loader, outros projetos, fonte CEP/GEO ou permissões. Nenhum BR real no Git público.

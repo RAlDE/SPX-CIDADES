@@ -1,4 +1,4 @@
-/* SPX-CIDADES v0.1.4 — funções puras, sem rede nem armazenamento. */
+/* SPX-CIDADES v0.1.5 — funções puras, sem rede nem armazenamento. */
 (() => {
   'use strict';
   const ranges = [
@@ -19,7 +19,13 @@
     for(const t of tokens){const id=br(t); if(!isBR(id)){invalid.push(t);continue;}if(seen.has(id)){duplicates++;continue;}seen.add(id);ids.push(id);}
     return {ids,invalid,duplicates};
   }
-  function chunks(ids,size=200){if(!Number.isInteger(size)||size<1||size>200)throw Error('Limite de 1 a 200'); const out=[];for(let i=0;i<ids.length;i+=size)out.push(ids.slice(i,i+size));return out;}
+  const MAX_SEARCH_IDS=2000, BATCH_SIZE=199, BATCH_DELAY_MS=300;
+  // Keep invalid tokens visible for correction. Remove only duplicated valid BRs.
+  function cleanInput(text){
+    const parsed=parseInput(text);
+    return {...parsed,text:[...parsed.ids,...parsed.invalid].join('\n')};
+  }
+  function chunks(ids,size=BATCH_SIZE){if(!Number.isInteger(size)||size<1||size>BATCH_SIZE)throw Error('Limite de 1 a 199'); const out=[];for(let i=0;i<ids.length;i+=size)out.push(ids.slice(i,i+size));return out;}
   function zip(x){const s=String(x??'').trim();if(!/^\d{5}-?\d{3}$/.test(s))return '';const n=s.replace('-','');return n==='00000000'?'':n;}
   function cityByCep(x){const z=zip(x);if(!z)return '';const found=ranges.filter(r=>z>=r[1]&&z<=r[2]);return found.length===1?found[0][0]:'';}
   function flow(x){const n=norm(x);if(['forward','1'].includes(n))return 'Forward';if(['return','retorno','reverse','reverso'].includes(n))return 'Return';return 'Desconhecido';}
@@ -27,8 +33,8 @@
   function parseResponse(raw,expected){const o=typeof raw==='string'?JSON.parse(raw):raw;if(o?.retcode!==0||o?.data?.scope_denied!==false||!Array.isArray(o?.data?.available_list))throw Error('Resposta sem autorização/estrutura confirmada. Não processada.');const wanted=new Set(expected);const out=new Map();for(const item of o.data.available_list){const id=br(item.shipment_id);if(!wanted.has(id))continue;const value=classify({br:id,cep:item.address_name,flow:item.order_flow});if(out.has(id))throw Error('Resposta ambígua: BR repetido.');out.set(id,value);}return [...out.values()];}
   // Fila sequencial: limite por requisição, sem retry ou contorno de recusa.
   async function runBatches(ids,{lookup,shouldStop=()=>false,onStart=()=>{},onBatch=()=>{},wait=async()=>{}}){
-    if(!Array.isArray(ids)||ids.length<1||ids.length>1500||new Set(ids).size!==ids.length||!ids.every(isBR))throw Error('Lista inválida: use até 1500 BRs únicos.');
-    const queue=chunks(ids,200);let processed=0,completed=0;
+    if(!Array.isArray(ids)||ids.length<1||ids.length>MAX_SEARCH_IDS||new Set(ids).size!==ids.length||!ids.every(isBR))throw Error('Lista inválida: use até 2000 BRs únicos.');
+    const queue=chunks(ids,BATCH_SIZE);let processed=0,completed=0;
     for(let i=0;i<queue.length;i++){
       if(shouldStop())return {status:'cancelled',processed,completed,total:queue.length};
       const batch=queue[i];
@@ -53,6 +59,6 @@
   function importMap(obj){if(obj?.type!=='FeatureCollection'||!Array.isArray(obj.features))throw Error('GeoJSON FeatureCollection necessário.');if(obj.crs&&!/4326|CRS84/i.test(JSON.stringify(obj.crs)))throw Error('Malha precisa de WGS84 (EPSG:4326).');const result=[];for(const f of obj.features){const props=f.properties||{};const code=String(props.CD_MUN??props.codarea??props.CD_GEOCMU??props.geocodigo??'');const name=String(props.NM_MUN??props.nome??props.name??'');const known=ranges.find(r=>r[3]===code||norm(r[0])===norm(name));if(!known)continue;const g=f.geometry;const polys=g?.type==='Polygon'?[g.coordinates]:g?.type==='MultiPolygon'?g.coordinates:null;if(!Array.isArray(polys)||!polys.length||!polys.every(p=>Array.isArray(p)&&p.length&&p.every(validRing)))throw Error('Geometria municipal inválida: '+known[0]);result.push({city:known[0],polys});}if(!result.length)throw Error('Nenhum dos oito municípios foi reconhecido.');return result;}
   function cityByGeo(lat,lng,map){if(!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180||(lat===0&&lng===0))return {city:'',status:'GEO inválido'};const hits=new Set();let border=false;for(const f of map){for(const p of f.polys){const s=polygonStatus(lng,lat,p);if(s===0)border=true;if(s===1)hits.add(f.city);}}return border||hits.size>1?{city:'',status:'Limite municipal ambíguo'}:hits.size===1?{city:[...hits][0],status:'GEO / malha importada'}:{city:'',status:'Fora da malha carregada'};}
   function tsv(rows){return ['BR\tCidade\tCEP comprador\tSentido\tFonte\tSituação',...rows.map(r=>[r.br,r.city,r.cep,r.flow,r.source,r.status].map(x=>String(x??'').replace(/[\r\n\t]/g,' ')).join('\t'))].join('\n');}
-  const api={ranges,norm,br,isBR,parseInput,chunks,zip,cityByCep,flow,classify,parseResponse,runBatches,importMap,cityByGeo,tsv};
+  const api={ranges,norm,br,isBR,parseInput,cleanInput,MAX_SEARCH_IDS,BATCH_SIZE,BATCH_DELAY_MS,chunks,zip,cityByCep,flow,classify,parseResponse,runBatches,importMap,cityByGeo,tsv};
   if(typeof module!=='undefined')module.exports=api;else globalThis.CidadesCore=api;
 })();
